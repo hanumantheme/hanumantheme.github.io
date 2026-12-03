@@ -1,0 +1,33 @@
+{
+  "name": "Hanuman Soft Palette v2",
+  "base": {
+    "saffron": "#E9A05B",
+    "surya": "#E5C77A",
+    "akash": "#83B4D8",
+    "vanara": "#8CBFA0",
+    "ratri": "#202D3A",
+    "dhaval": "#F5F3ED"
+  },
+  "dark": {
+    "background": "#202D3A",
+    "sidebar": "#1B2733",
+    "text": "#D7DEE5",
+    "muted": "#A7B5C2",
+    "border": "#3C4A58",
+    "selection": "#354C60"
+  },
+  "light": {
+    "background": "#F5F3ED",
+    "sidebar": "#EAE9E3",
+    "text": "#344454",
+    "muted": "#64717C",
+    "border": "#D8DAD5",
+    "selection": "#D9E6ED",
+    "syntax": {
+      "orange": "#AC622E",
+      "gold": "#926C25",
+      "blue": "#356D9C",
+      "green": "#397950"
+    }
+  }
+}
