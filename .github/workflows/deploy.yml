@@ -1,4 +1,4 @@
-name: Deploy Hanuman Theme website
+name: Deploy Site
 on:
   push:
     branches: [main]
