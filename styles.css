@@ -130,3 +130,43 @@ html{scroll-padding-top:100px}
 .port-empty{padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);line-height:1.6}
 .port[hidden],.port-empty[hidden]{display:none}
 @media(max-width:600px){.port-search{grid-template-columns:1fr;gap:10px}}
+
+/* Spacious footer with a separate identity area and grouped navigation. */
+.site-footer{display:grid;grid-template-columns:minmax(240px,.95fr) minmax(0,2.2fr);align-items:start;gap:clamp(40px,6vw,100px);max-width:1440px;padding:64px 40px 72px;color:var(--muted);font-size:15px;line-height:1.7}
+.site-footer .footer-brand{font-size:24px;letter-spacing:-.6px;color:var(--text);gap:12px}
+.site-footer .footer-brand img{width:48px;height:48px;border-radius:12px}
+.site-footer .footer-logo-light{display:none}
+body[data-theme=light] .site-footer .footer-logo-dark{display:none}
+body[data-theme=light] .site-footer .footer-logo-light{display:block}
+.footer-tagline{margin:24px 0 22px}
+.footer-social{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:-8px;color:var(--muted)}
+.footer-social svg{width:23px;height:23px}
+.footer-copyright{font-size:14px;line-height:1.8;margin:20px 0 0}
+.footer-navigation{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.footer-column h3{margin:0 0 24px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:17px;font-weight:600;color:var(--text)}
+.footer-column:first-child h3{border-bottom-color:var(--accent)}
+.footer-column ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.footer-column a{display:inline-block;text-underline-offset:5px}
+.site-footer a:hover{color:var(--accent-text)}
+.footer-column a:hover{text-decoration:underline}
+@media(max-width:1000px){.site-footer{grid-template-columns:1fr;gap:40px;padding:48px 24px}.footer-identity{max-width:440px}.footer-navigation{gap:24px}}
+@media(max-width:600px){.site-footer{padding:40px 20px;gap:32px}.footer-navigation{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}.site-footer .footer-brand{font-size:22px}.footer-column h3{margin-bottom:16px}}
+
+/* Mountain shadows flow into the full-width footer surface. */
+.footer-landscape{height:clamp(240px,31vw,480px);background:linear-gradient(180deg,var(--bg) 0%,transparent 26%,transparent 65%,#101E2A 100%),url('assets/himalayan-footer.jpg') center center / cover no-repeat;pointer-events:none}
+.footer-surface{background:#101E2A;--text:#D7DEE5;--muted:#A7B5C2;--line:#304253;--accent:#E9A05B;--accent-text:#E9A05B;color:var(--text)}
+.footer-surface .site-footer{border-top:0;padding-top:32px}
+.footer-surface .footer-brand b{color:var(--accent-text)}
+body[data-theme=light] .footer-surface .footer-logo-dark{display:block}
+body[data-theme=light] .footer-surface .footer-logo-light{display:none}
+@media(max-width:600px){.footer-landscape{height:240px;background-position:60% center}.footer-surface .site-footer{padding-top:24px}}
+
+/* Daylight mountains settle into cool, pale shadows in light mode. */
+body[data-theme=light] .footer-landscape{background-image:linear-gradient(180deg,var(--bg) 0%,transparent 26%,transparent 65%,#DFE7EB 100%),url('assets/himalayan-footer-light.jpg')}
+body[data-theme=light] .footer-surface{background:#DFE7EB;--text:#243748;--muted:#4F6373;--line:#BACAD4;--accent:#AC622E;--accent-text:#AC622E}
+body[data-theme=light] .footer-surface .footer-logo-dark{display:none}
+body[data-theme=light] .footer-surface .footer-logo-light{display:block}
+.footer-surface{transition:background-color .8s ease,color .8s ease}
+.footer-made{display:inline-flex;align-items:center;gap:5px}
+.footer-heart{color:#D78086;flex-shrink:0}
+body[data-theme=light] .footer-heart{color:#B64B58}

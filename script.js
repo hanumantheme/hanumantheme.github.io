@@ -1,9 +1,7 @@
 const toggle = document.getElementById('toggle');
 const body = document.body;
-const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
 let saved;
 try { saved = localStorage.getItem('hanuman-theme'); } catch {}
-let followsSystem = saved !== 'light' && saved !== 'dark';
 function applyTheme(theme) {
   body.dataset.theme = theme;
   const dark = theme === 'dark';
@@ -11,14 +9,10 @@ function applyTheme(theme) {
   toggle.title = `Switch to ${dark ? 'light' : 'dark'} mode`;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#202D3A' : '#F5F3ED');
 }
-applyTheme(followsSystem ? (systemTheme.matches ? 'dark' : 'light') : saved);
+applyTheme(saved === 'light' || saved === 'dark' ? saved : 'dark');
 toggle.addEventListener('click', () => {
-  followsSystem = false;
   applyTheme(body.dataset.theme === 'dark' ? 'light' : 'dark');
   try { localStorage.setItem('hanuman-theme', body.dataset.theme); } catch {}
-});
-systemTheme.addEventListener('change', event => {
-  if (followsSystem) applyTheme(event.matches ? 'dark' : 'light');
 });
 
 // Fade in an opaque navigation surface once the page leaves the top.
