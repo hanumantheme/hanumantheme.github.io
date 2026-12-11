@@ -170,3 +170,7 @@ body[data-theme=light] .footer-surface .footer-logo-light{display:block}
 .footer-made{display:inline-flex;align-items:center;gap:5px}
 .footer-heart{color:#D78086;flex-shrink:0}
 body[data-theme=light] .footer-heart{color:#B64B58}
+
+/* Bring the community invitation closer to the mountain landscape. */
+.section.community{padding-top:56px;padding-bottom:32px}
+@media(max-width:600px){.section.community{padding-top:40px;padding-bottom:20px}}
