@@ -115,8 +115,9 @@ body[data-theme=light] .mountain-range::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.mountain-range::before,.mountain-range::after{transition:none}}
 
 /* Keep navigation visible while scrolling through the page. */
-.topbar{position:sticky;top:0;z-index:20;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;transition:background-color .8s ease,color .8s ease}
+.topbar{position:sticky;top:0;z-index:20;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;transition:background-color .6s ease,color .8s ease,box-shadow .6s ease}
 body[data-theme=light] .topbar{background:transparent;box-shadow:none}
+.topbar.is-scrolled,body[data-theme=light] .topbar.is-scrolled{background:var(--bg);box-shadow:0 1px 0 var(--line)}
 html{scroll-padding-top:100px}
 
 /* Port discovery. */

@@ -21,6 +21,15 @@ systemTheme.addEventListener('change', event => {
   if (followsSystem) applyTheme(event.matches ? 'dark' : 'light');
 });
 
+// Fade in an opaque navigation surface once the page leaves the top.
+const header = document.querySelector('.topbar');
+function updateHeaderSurface() {
+  header.classList.toggle('is-scrolled', window.scrollY > 16);
+}
+window.addEventListener('scroll', updateHeaderSurface, { passive: true });
+window.addEventListener('pageshow', updateHeaderSurface);
+updateHeaderSurface();
+
 // Keep the shared backdrop aligned with the palette at every viewport size.
 const paletteSection = document.getElementById('colors');
 const landscape = document.querySelector('.himalayan-scene');
