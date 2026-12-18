@@ -29,7 +29,7 @@ body[data-theme=light] .support i{color:#AC622E}
 /* Cinematic Himalayan hero, shared by navigation and opening sections. */
 body{position:relative;isolation:isolate}
 .himalayan-scene{position:absolute;inset:0 0 auto;height:var(--landscape-height,1400px);overflow:hidden;z-index:-1;pointer-events:none;background:linear-gradient(#0b1f2a,var(--bg));mask-image:linear-gradient(#000 80%,transparent);-webkit-mask-image:linear-gradient(#000 80%,transparent)}
-.mountain-range{position:absolute;inset:0 0 auto;height:var(--hero-height,850px);background:url('assets/himalayan-hero.jpg') center center / cover no-repeat;mask-image:linear-gradient(#000 80%,transparent);-webkit-mask-image:linear-gradient(#000 80%,transparent)}
+.mountain-range{position:absolute;inset:0 0 auto;height:var(--hero-height,850px);background:url('assets/himalayan-hero.jpg') right center / cover no-repeat;mask-image:linear-gradient(#000 80%,transparent);-webkit-mask-image:linear-gradient(#000 80%,transparent)}
 .himalayan-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06131f88,transparent 65%),linear-gradient(180deg,#06131f33,transparent 40%,var(--bg) 90%)}
 .mountain-mist{position:absolute;top:25%;left:-15%;width:130%;height:38%;background:radial-gradient(ellipse at 35% 70%,#b9cddd22,transparent 48%),radial-gradient(ellipse at 75% 50%,#d6e2eb18,transparent 45%);filter:blur(22px);animation:mountain-breath 32s ease-in-out infinite alternate}
 @keyframes mountain-breath{from{transform:translate3d(-3%,2%,0);opacity:.3}to{transform:translate3d(3%,-2%,0);opacity:.65}}
@@ -103,7 +103,10 @@ body[data-theme=light] #toggle .theme-switch-moon{color:#64717C}
 body{transition:background-color .8s ease,color .8s ease}
 .mountain-range{background-image:none}
 body[data-theme=light] .mountain-range{background-image:none}
-.mountain-range::before,.mountain-range::after{content:"";position:absolute;inset:0;background-position:inherit;background-size:cover;background-repeat:no-repeat;transition:opacity 1.1s ease}
+/* Size the art by the hero's height, not the page width, so wide/4K screens never crop Hanuman's head.
+   On wide pages the art sits against the right of the 1440px content column and its edges fade into the sky gradient. */
+.mountain-range{--art-w:calc(var(--hero-height,850px) * 1.5);--art-gap:max(0px,calc(50vw - 720px))}
+.mountain-range::before,.mountain-range::after{content:"";position:absolute;inset:0 max(0px,calc(50% - 720px)) 0 auto;width:min(100%,var(--art-w));background-position:inherit;background-size:auto 100%;background-repeat:no-repeat;transition:opacity 1.1s ease;mask-image:linear-gradient(90deg,transparent calc(100% - var(--art-w)),#000 calc(100% - var(--art-w) * .72),#000 calc(100% - min(var(--art-gap),var(--art-w) * .18)),transparent);-webkit-mask-image:linear-gradient(90deg,transparent calc(100% - var(--art-w)),#000 calc(100% - var(--art-w) * .72),#000 calc(100% - min(var(--art-gap),var(--art-w) * .18)),transparent)}
 .mountain-range::before{background-image:url('assets/himalayan-hero.jpg');opacity:1}
 .mountain-range::after{background-image:url('assets/himalayan-hero-light.jpg');opacity:0}
 body[data-theme=light] .mountain-range::before{opacity:0}
