@@ -339,3 +339,27 @@ body {
 .terminal .argument {color:var(--ink-jamun)}
 .terminal .comment {color:var(--ink-muted)}
 .terminal .success {color:var(--ink-vanara)}
+
+.port h3 a {color:inherit;text-decoration:none}
+.port h3 a::after {content:"\2197";margin-left:.35em;font-size:.8em;color:var(--muted)}
+.port h3 a:is(:hover,:focus-visible),
+.port h3 a:is(:hover,:focus-visible)::after {color:var(--ink-saffron);text-decoration:none}
+.port h3 a:focus-visible {outline:2px solid currentColor;outline-offset:4px}
+
+.port {position:relative}
+.port .status {
+  --badge-color:var(--ink-saffron);
+  position:absolute;
+  top:16px;
+  right:16px;
+  padding:4px 9px;
+  border-radius:999px;
+  color:var(--badge-color);
+  background:color-mix(in srgb,var(--badge-color) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--badge-color) 30%,transparent);
+  font-size:11px;
+  font-weight:600;
+  line-height:1.4;
+  white-space:nowrap;
+}
+.port .status.scheduled {--badge-color:var(--ink-vanara)}
