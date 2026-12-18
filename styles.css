@@ -111,6 +111,16 @@ body[data-theme=light] .mountain-range{background-image:none}
 .mountain-range::after{background-image:url('assets/himalayan-hero-light.jpg');opacity:0}
 body[data-theme=light] .mountain-range::before{opacity:0}
 body[data-theme=light] .mountain-range::after{opacity:1}
+
+/* Animated light over the hero art: a breathing glow behind the halo.
+   .hero-light is laid out exactly like the art image, so percentages below are positions within the picture. */
+.hero-light{position:absolute;top:0;bottom:0;right:max(0px,calc(50% - 720px));width:var(--art-w);z-index:1;pointer-events:none}
+.hero-light::before{content:"";position:absolute;left:68.4%;top:26.4%;width:36%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffc46b70 0,#ff9a3a3a 32%,#ff7a0018 50%,transparent 68%);mix-blend-mode:screen;transform:translate(-50%,-50%);animation:halo-breathe 4s ease-in-out infinite alternate}
+body[data-theme=light] .hero-light::before{background:radial-gradient(circle,#ffd98a66 0,#ffc0602e 30%,transparent 62%);mix-blend-mode:normal}
+@keyframes halo-breathe{from{opacity:.35;transform:translate(-50%,-50%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+@media(max-width:1000px){.hero-light{right:min(0px,calc((100% - var(--art-w)) * .42))}}
+@media(max-width:600px){.hero-light{right:min(0px,calc((100% - var(--art-w)) * .35))}}
+@media(prefers-reduced-motion:reduce){.hero-light::before{animation:none;opacity:.7}}
 .topbar,.topbar a,.hero,.hero p,.hero em,.hero .eyebrow,.hero .support span,.hero .support div,.hero .support i,.primary,.secondary,.swatch,.port,.section,.section-heading p,h2 em,.kicker,.text-link,footer{transition:color .8s ease,background-color .8s ease,border-color .8s ease}
 .topbar .github,#toggle{transition:color .8s ease,background-color .8s ease,border-color .8s ease}
 #toggle .theme-switch-thumb{transition:transform .6s ease,background-color .8s ease}
