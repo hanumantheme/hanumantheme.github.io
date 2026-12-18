@@ -16,12 +16,23 @@ Open `index.html` directly, or run `python3 -m http.server 8000` in this directo
 
 **Note:** The application port cards are explicitly marked as planned. GitHub organization links are placeholders until the organization is created.
 
-## Color tokens
+## Palette previews
+
+The Dark and Light buttons and the page theme switch update the site, editor, and 13 palette colors together. Both controls use the same saved theme. See `dark.palette` and `light.palette` in `palette.json` for the eight accents and five interface colors in each group.
+
+## Base color tokens
 
 - Saffron `#E9A05B`
 - Surya `#E5C77A`
 - Akash `#83B4D8`
 - Vanara `#8CBFA0`
+- Agni `#E98780`
+- Kamal `#DB95B8`
+- Jamun `#B39DDB`
+- Sagar `#76C6C1`
+- Megh `#D7DEE5`
+- Dhund `#A7B5C2`
+- Shila `#344454`
 - Ratri `#202D3A`
 - Dhaval `#F5F3ED`
 
