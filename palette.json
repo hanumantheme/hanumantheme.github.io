@@ -5,6 +5,13 @@
     "surya": "#E5C77A",
     "akash": "#83B4D8",
     "vanara": "#8CBFA0",
+    "agni": "#E98780",
+    "kamal": "#DB95B8",
+    "jamun": "#B39DDB",
+    "sagar": "#76C6C1",
+    "megh": "#D7DEE5",
+    "dhund": "#A7B5C2",
+    "shila": "#344454",
     "ratri": "#202D3A",
     "dhaval": "#F5F3ED"
   },
@@ -14,7 +21,22 @@
     "text": "#D7DEE5",
     "muted": "#A7B5C2",
     "border": "#3C4A58",
-    "selection": "#354C60"
+    "selection": "#354C60",
+    "palette": {
+      "saffron": "#E9A05B",
+      "surya": "#E5C77A",
+      "akash": "#83B4D8",
+      "vanara": "#8CBFA0",
+      "agni": "#E98780",
+      "kamal": "#DB95B8",
+      "jamun": "#B39DDB",
+      "sagar": "#76C6C1",
+      "background": "#202D3A",
+      "sidebar": "#1B2733",
+      "text": "#D7DEE5",
+      "muted": "#A7B5C2",
+      "border": "#3C4A58"
+    }
   },
   "light": {
     "background": "#F5F3ED",
@@ -28,6 +50,21 @@
       "gold": "#926C25",
       "blue": "#356D9C",
       "green": "#397950"
+    },
+    "palette": {
+      "saffron": "#AC622E",
+      "surya": "#926C25",
+      "akash": "#356D9C",
+      "vanara": "#397950",
+      "agni": "#B44342",
+      "kamal": "#A13D72",
+      "jamun": "#7450A2",
+      "sagar": "#246F70",
+      "background": "#F5F3ED",
+      "sidebar": "#EAE9E3",
+      "text": "#344454",
+      "muted": "#64717C",
+      "border": "#D8DAD5"
     }
   }
 }
